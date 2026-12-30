@@ -1,0 +1,16 @@
+numpy
+scipy
+pandas
+scikit-learn
+pulp>=2.9,<3
+pytest
+osmnx
+geopandas
+rasterio
+fastapi
+uvicorn
+matplotlib
+httpx
+psycopg[binary]
+psycopg-pool
+python-multipart

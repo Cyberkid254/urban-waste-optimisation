@@ -1,0 +1,87 @@
+:root { --navy: #17365d; --line: #c9d3de; --red: #c0332b; --blue: #1f6fb2; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: #1c2733; background: #eef2f6; }
+h1 { font-size: 1.15rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 .6rem; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1rem; background: var(--navy); color: #fff; }
+.warning { margin: 0; padding: .5rem 1rem; background: #fff0c2; border-bottom: 1px solid #dcb74a; }
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr) 330px; gap: .8rem; padding: .8rem; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: .9rem; min-width: 0; }
+.comparison, .admin { grid-column: 1 / -1; }
+.admin form { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; }
+.admin form > * { flex: 1 1 200px; margin: 0; }
+.comparison header, .admin header { display: flex; justify-content: space-between; }
+.scroll { overflow: auto; max-height: 340px; }
+label { display: block; margin-bottom: .75rem; font-weight: 600; font-size: .88rem; }
+input, select, button { font: inherit; width: 100%; padding: .45rem; border: 1px solid #8a99a8; border-radius: 4px; background: #fff; color: inherit; }
+label input, label select { margin-top: .2rem; font-weight: 400; }
+button { cursor: pointer; margin-top: .4rem; }
+button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+button:disabled { opacity: .6; cursor: default; }
+button.link { all: unset; cursor: pointer; color: #14579b; text-decoration: underline; }
+:focus-visible, button.link:focus-visible { outline: 3px solid #f0a500; outline-offset: 1px; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: .4rem .45rem; border-bottom: 1px solid #e2e8ee; }
+th:first-child { text-align: left; }
+tbody th { font-weight: 400; }
+.panel:not(.comparison) td { white-space: nowrap; }
+tr.selected { background: #e2edf8; }
+.comparison thead th { position: sticky; top: 0; background: #fff; }
+.hint { color: #52606d; font-size: .85rem; }
+button.link.light { color: #fff; margin-left: .8rem; }
+.good { color: #006c10; }
+.error { color: #a32018; }
+.links { display: grid; gap: .4rem; }
+a { color: #14579b; }
+.map { position: relative; height: 560px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.map.full { position: fixed; inset: 0; z-index: 2000; height: auto; border: 0; border-radius: 0; }
+body:has(.map.full) { overflow: hidden; }
+.full-button { position: absolute; left: 54px; top: 10px; z-index: 1000; width: auto; margin: 0; padding: .3rem .7rem; font-size: .85rem; font-weight: 600; }
+.leaflet-container { height: 100%; font: inherit; }
+.leaflet-tooltip.place-name { background: none; border: 0; box-shadow: none; padding: 0; }
+.map-label { display: inline-block; color: #26323d; font: 600 12px/1.25 system-ui, sans-serif; white-space: nowrap; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+.map-label.major { color: #7a4a00; }
+.map-label.river { color: #175a85; font-style: italic; }
+.map-label.landmark { font-weight: 500; font-size: 11.5px; }
+.label-anchor .map-label.site { position: absolute; left: 14px; top: -11px; padding: 2px 6px; border-radius: 4px; background: #fffffff2; box-shadow: 0 1px 3px #0005; color: #111; text-shadow: none; }
+.map-label.covered, .no-names .map-label { visibility: hidden; }
+.legend label { display: flex; align-items: center; gap: .5rem; margin: 0; font-weight: 400; font-size: inherit; cursor: pointer; }
+.legend input { width: auto; margin: 0; }
+.leaflet-tooltip.place-name::before { display: none; }
+.leaflet-container { background: #f4f3ef; }
+.leaflet-control-layers label { margin: 0; font-weight: 400; }
+.leaflet-control-layers input { width: auto; }
+.legend { position: absolute; right: .6rem; top: .6rem; z-index: 1000; margin: 0; padding: .5rem .7rem; list-style: none; background: #fffffff0; border: 1px solid var(--line); border-radius: 4px; font-size: .82rem; }
+.legend li { display: flex; align-items: center; gap: .5rem; }
+.mark { display: block; }
+.mark.proposed { width: 14px; height: 14px; background: var(--red); border: 2px solid #fff; box-shadow: 0 0 0 1px #0007; }
+.mark.kept { width: 20px; height: 20px; display: grid; place-items: center; }
+.mark.kept::after { content: ''; width: 11px; height: 10px; background: #fff; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.mark.existing { width: 18px; height: 16px; background: var(--blue); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.dot { width: 10px; height: 10px; margin: 0 2px; border-radius: 50%; background: #5b6875; }
+.dot.far { background: #fff; border: 2px solid #b86e00; }
+.loading { padding: 2rem; }
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .map:not(.full) { height: 65vh; }
+  .leaflet-bottom.leaflet-left { bottom: 2.8rem; }
+}
+
+.login { width: min(400px, calc(100vw - 2rem)); padding: 0; border: 0; border-radius: 14px; color: inherit; box-shadow: 0 24px 60px #0b1a2e59; }
+.login::backdrop { background: #0f2440a6; backdrop-filter: blur(3px); }
+.login form { position: relative; padding: 2rem; }
+.login .badge { display: block; width: 52px; height: 52px; margin: 0 auto .9rem; padding: 13px; border-radius: 50%; background: #e4ecf6; fill: none; stroke: var(--navy); stroke-width: 2; stroke-linecap: round; }
+.login h2 { margin: 0; font-size: 1.3rem; text-align: center; }
+.login .hint { margin: .3rem 0 1.5rem; text-align: center; }
+.login label { margin-bottom: 0; }
+.login input { height: 44px; margin: .35rem 0 1.1rem; padding: 0 .8rem; border-radius: 8px; }
+.login .password { position: relative; }
+.login .password input { padding-right: 4.2rem; }
+.login .password button { position: absolute; top: .35rem; right: 0; width: 4rem; height: 44px; margin: 0; border: 0; background: none; color: #14579b; font-size: .88rem; }
+.login .error { margin: 0 0 1rem; padding: .6rem .8rem; border-radius: 8px; background: #fdecea; }
+.login .primary { height: 46px; margin: .2rem 0 0; border-radius: 8px; font-weight: 600; }
+.login .primary:hover:enabled { background: #22497c; }
+.login .close { position: absolute; top: .7rem; right: .7rem; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: #52606d; font-size: 1.5rem; line-height: 1; }
+.login .close:hover { background: #eef2f6; }
+
+.leaflet-tooltip.site-info { width: max-content; max-width: 260px; white-space: normal; padding: .5rem .7rem; border-radius: 6px; font-size: .85rem; line-height: 1.4; }

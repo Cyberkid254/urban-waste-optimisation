@@ -1,0 +1,609 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Experiment results</title><style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#191919}
+table{border-collapse:collapse;font-size:.88rem;margin-bottom:1.5rem}
+th,td{border:1px solid #c2c2c2;padding:.35rem .6rem;text-align:right}
+th{background:#eef2f6}img{max-width:100%}.warn{background:#fff0c2;padding:.7rem 1rem}
+</style><h1>Experiment results</h1>
+<p class=warn><strong>Placeholder sites: these are not real results.</strong> Do not use them in the project report.</p>
+<ul>
+<li>883 population points, 144 candidate sites, 12 existing points</li>
+<li>Numbers of points tried: 6, 7, 9, 10, 11, 12, 13, 14, 15, 17, 18</li>
+<li>K-means repeated with 30 random seeds; its tables show the mean</li>
+<li>Exact runs proven best: 88 of 88 (limit 60 s each)</li>
+<li>Every result is measured with street walking distance</li>
+<li>Times measured on Intel64 Family 6 Model 78 Stepping 3, GenuineIntel, one run at a time</li>
+</ul>
+<h2>Question 1. Existing placement and each method, all with 12 points and a 500 m walking limit</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Placement</th>
+      <th>Average walk (m)</th>
+      <th>Longest walk (m)</th>
+      <th>Within 500 m (%)</th>
+      <th>Underserved areas</th>
+      <th>Change in average walk (%)</th>
+      <th>Change in coverage (points)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Existing</td>
+      <td>600.01</td>
+      <td>2541.77</td>
+      <td>50.08</td>
+      <td>546.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>Exact, shortest walk</td>
+      <td>406.09</td>
+      <td>1929.09</td>
+      <td>73.86</td>
+      <td>409.00</td>
+      <td>-32.32</td>
+      <td>23.78</td>
+    </tr>
+    <tr>
+      <td>Greedy, shortest walk</td>
+      <td>433.99</td>
+      <td>2228.41</td>
+      <td>68.22</td>
+      <td>451.00</td>
+      <td>-27.67</td>
+      <td>18.14</td>
+    </tr>
+    <tr>
+      <td>K-means, shortest walk</td>
+      <td>443.68</td>
+      <td>2197.68</td>
+      <td>66.58</td>
+      <td>449.80</td>
+      <td>-26.06</td>
+      <td>16.50</td>
+    </tr>
+    <tr>
+      <td>Local search, shortest walk</td>
+      <td>409.80</td>
+      <td>1929.09</td>
+      <td>73.54</td>
+      <td>418.00</td>
+      <td>-31.70</td>
+      <td>23.47</td>
+    </tr>
+    <tr>
+      <td>Exact, most people</td>
+      <td>456.98</td>
+      <td>2347.93</td>
+      <td>77.78</td>
+      <td>425.00</td>
+      <td>-23.84</td>
+      <td>27.70</td>
+    </tr>
+    <tr>
+      <td>Greedy, most people</td>
+      <td>463.72</td>
+      <td>2362.19</td>
+      <td>75.83</td>
+      <td>439.00</td>
+      <td>-22.71</td>
+      <td>25.75</td>
+    </tr>
+    <tr>
+      <td>Local search, most people</td>
+      <td>457.99</td>
+      <td>2362.19</td>
+      <td>77.42</td>
+      <td>419.00</td>
+      <td>-23.67</td>
+      <td>27.35</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Question 2. Distance from the proven best answer, and running time, over all numbers of points</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Goal</th>
+      <th>Method</th>
+      <th>Mean gap to best (%)</th>
+      <th>Largest gap (%)</th>
+      <th>Median time (s)</th>
+      <th>Longest time (s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Shortest walk</td>
+      <td>K-means</td>
+      <td>9.23</td>
+      <td>10.94</td>
+      <td>0.012</td>
+      <td>0.990</td>
+    </tr>
+    <tr>
+      <td>Shortest walk</td>
+      <td>Greedy</td>
+      <td>5.68</td>
+      <td>6.87</td>
+      <td>0.006</td>
+      <td>0.036</td>
+    </tr>
+    <tr>
+      <td>Shortest walk</td>
+      <td>Local search</td>
+      <td>1.12</td>
+      <td>2.77</td>
+      <td>0.054</td>
+      <td>0.407</td>
+    </tr>
+    <tr>
+      <td>Shortest walk</td>
+      <td>Exact</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.990</td>
+      <td>6.644</td>
+    </tr>
+    <tr>
+      <td>Most people</td>
+      <td>Greedy</td>
+      <td>1.94</td>
+      <td>3.25</td>
+      <td>0.007</td>
+      <td>0.021</td>
+    </tr>
+    <tr>
+      <td>Most people</td>
+      <td>Local search</td>
+      <td>0.54</td>
+      <td>2.11</td>
+      <td>0.046</td>
+      <td>0.116</td>
+    </tr>
+    <tr>
+      <td>Most people</td>
+      <td>Exact</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.398</td>
+      <td>10.175</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Question 3. Effect of the number of points (exact, shortest walk)</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Points</th>
+      <th>Average walk (m)</th>
+      <th>Longest walk (m)</th>
+      <th>Within 300 m (%)</th>
+      <th>Within 500 m (%)</th>
+      <th>Within 800 m (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>6</td>
+      <td>568.35</td>
+      <td>2223.90</td>
+      <td>20.41</td>
+      <td>46.83</td>
+      <td>82.60</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>529.81</td>
+      <td>2223.90</td>
+      <td>24.07</td>
+      <td>54.95</td>
+      <td>86.23</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>468.38</td>
+      <td>2132.55</td>
+      <td>28.47</td>
+      <td>63.17</td>
+      <td>89.66</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>446.42</td>
+      <td>2132.55</td>
+      <td>29.70</td>
+      <td>65.70</td>
+      <td>91.57</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>424.88</td>
+      <td>2117.65</td>
+      <td>32.48</td>
+      <td>68.58</td>
+      <td>93.62</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>406.09</td>
+      <td>1929.09</td>
+      <td>36.83</td>
+      <td>73.86</td>
+      <td>93.64</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>390.14</td>
+      <td>1905.25</td>
+      <td>38.00</td>
+      <td>76.79</td>
+      <td>95.33</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>378.11</td>
+      <td>1905.25</td>
+      <td>39.05</td>
+      <td>79.88</td>
+      <td>95.77</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>366.69</td>
+      <td>1905.25</td>
+      <td>40.37</td>
+      <td>81.52</td>
+      <td>97.07</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>346.08</td>
+      <td>1905.25</td>
+      <td>46.88</td>
+      <td>83.33</td>
+      <td>97.19</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>337.22</td>
+      <td>1905.25</td>
+      <td>48.39</td>
+      <td>85.69</td>
+      <td>97.31</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Question 3. Planning with street or straight-line distance: average walk (shortest-walk goal) and coverage (most-people goal), both measured on streets (exact)</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Points</th>
+      <th>Planned on streets (m)</th>
+      <th>Planned on straight lines (m)</th>
+      <th>Extra walk (%)</th>
+      <th>Within 500 m, planned on streets (%)</th>
+      <th>Within 500 m, planned on straight lines (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>6</td>
+      <td>568.35</td>
+      <td>611.46</td>
+      <td>7.59</td>
+      <td>55.99</td>
+      <td>43.64</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>529.81</td>
+      <td>563.49</td>
+      <td>6.36</td>
+      <td>61.28</td>
+      <td>45.16</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>468.38</td>
+      <td>498.32</td>
+      <td>6.39</td>
+      <td>68.89</td>
+      <td>50.48</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>446.42</td>
+      <td>480.95</td>
+      <td>7.73</td>
+      <td>72.18</td>
+      <td>54.84</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>424.88</td>
+      <td>446.00</td>
+      <td>4.97</td>
+      <td>75.11</td>
+      <td>57.79</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>406.09</td>
+      <td>433.51</td>
+      <td>6.75</td>
+      <td>77.78</td>
+      <td>61.20</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>390.14</td>
+      <td>403.14</td>
+      <td>3.33</td>
+      <td>80.09</td>
+      <td>56.19</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>378.11</td>
+      <td>396.08</td>
+      <td>4.75</td>
+      <td>82.17</td>
+      <td>60.85</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>366.69</td>
+      <td>392.24</td>
+      <td>6.97</td>
+      <td>84.06</td>
+      <td>66.80</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>346.08</td>
+      <td>370.26</td>
+      <td>6.99</td>
+      <td>87.58</td>
+      <td>64.88</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>337.22</td>
+      <td>356.21</td>
+      <td>5.63</td>
+      <td>89.02</td>
+      <td>68.05</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Wilcoxon signed-rank tests between the approximate methods, paired by number of points</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Measure</th>
+      <th>First</th>
+      <th>Second</th>
+      <th>Pairs</th>
+      <th>Ties</th>
+      <th>First better in</th>
+      <th>Median difference</th>
+      <th>p</th>
+      <th>p (Holm)</th>
+      <th>Significant at 5%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Average walk (m)</td>
+      <td>Local search</td>
+      <td>Greedy</td>
+      <td>11</td>
+      <td>0</td>
+      <td>11</td>
+      <td>-22.03</td>
+      <td>0.0010</td>
+      <td>0.0059</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Average walk (m)</td>
+      <td>Local search</td>
+      <td>K-means</td>
+      <td>11</td>
+      <td>0</td>
+      <td>11</td>
+      <td>-32.05</td>
+      <td>0.0010</td>
+      <td>0.0059</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Average walk (m)</td>
+      <td>Greedy</td>
+      <td>K-means</td>
+      <td>11</td>
+      <td>0</td>
+      <td>11</td>
+      <td>-15.45</td>
+      <td>0.0010</td>
+      <td>0.0059</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>People within 300 m (%)</td>
+      <td>Local search</td>
+      <td>Greedy</td>
+      <td>11</td>
+      <td>3</td>
+      <td>8</td>
+      <td>0.18</td>
+      <td>0.0078</td>
+      <td>0.0078</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>People within 500 m (%)</td>
+      <td>Local search</td>
+      <td>Greedy</td>
+      <td>11</td>
+      <td>0</td>
+      <td>11</td>
+      <td>1.60</td>
+      <td>0.0010</td>
+      <td>0.0059</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>People within 800 m (%)</td>
+      <td>Local search</td>
+      <td>Greedy</td>
+      <td>11</td>
+      <td>1</td>
+      <td>10</td>
+      <td>1.30</td>
+      <td>0.0020</td>
+      <td>0.0059</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Sensitivity to the population source: WorldPop, or the same total shared out by building footprint area (exact, shortest walk)</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Points</th>
+      <th>Sites chosen by both</th>
+      <th>WorldPop people, WorldPop plan (m)</th>
+      <th>WorldPop people, buildings plan (m)</th>
+      <th>Extra walk (%)</th>
+      <th>Buildings people, buildings plan (m)</th>
+      <th>Buildings people, WorldPop plan (m)</th>
+      <th>Extra walk (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>6</td>
+      <td>1</td>
+      <td>568.35</td>
+      <td>583.51</td>
+      <td>2.67</td>
+      <td>595.38</td>
+      <td>615.13</td>
+      <td>3.32</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>4</td>
+      <td>529.81</td>
+      <td>542.79</td>
+      <td>2.45</td>
+      <td>556.48</td>
+      <td>583.34</td>
+      <td>4.83</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>2</td>
+      <td>468.38</td>
+      <td>473.00</td>
+      <td>0.99</td>
+      <td>498.37</td>
+      <td>509.24</td>
+      <td>2.18</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>4</td>
+      <td>446.42</td>
+      <td>454.69</td>
+      <td>1.85</td>
+      <td>471.19</td>
+      <td>478.65</td>
+      <td>1.58</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>9</td>
+      <td>424.88</td>
+      <td>425.33</td>
+      <td>0.11</td>
+      <td>448.43</td>
+      <td>450.09</td>
+      <td>0.37</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>8</td>
+      <td>406.09</td>
+      <td>408.92</td>
+      <td>0.70</td>
+      <td>428.57</td>
+      <td>439.20</td>
+      <td>2.48</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>7</td>
+      <td>390.14</td>
+      <td>396.51</td>
+      <td>1.63</td>
+      <td>410.96</td>
+      <td>417.67</td>
+      <td>1.63</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>7</td>
+      <td>378.11</td>
+      <td>387.96</td>
+      <td>2.61</td>
+      <td>397.43</td>
+      <td>400.38</td>
+      <td>0.74</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>8</td>
+      <td>366.69</td>
+      <td>370.79</td>
+      <td>1.12</td>
+      <td>385.93</td>
+      <td>387.36</td>
+      <td>0.37</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>10</td>
+      <td>346.08</td>
+      <td>352.08</td>
+      <td>1.73</td>
+      <td>364.62</td>
+      <td>370.43</td>
+      <td>1.59</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>7</td>
+      <td>337.22</td>
+      <td>346.73</td>
+      <td>2.82</td>
+      <td>355.77</td>
+      <td>361.70</td>
+      <td>1.67</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Charts</h2>
+<p><img src="chart1_gap.png" alt="gap chart; the values are in the tables"></p>
+<p><img src="chart2_points.png" alt="points chart; the values are in the tables"></p>
+<p><img src="chart3_coverage.png" alt="coverage chart; the values are in the tables"></p>
+<p><img src="chart4_time.png" alt="time chart; the values are in the tables"></p>
+<h2>How to read the tests</h2><p>Each pair compares two methods
+with the same number of points. The pairs all come from one town and are not
+independent samples, so the tests show whether one method is consistently better
+<em>here</em>. They do not prove the same for other towns. Exact methods are left
+out because they cannot do worse by definition.</p></html>

@@ -1,0 +1,7 @@
+Measure,First,Second,Pairs,Ties,First better in,Median difference,p,p (Holm),Significant at 5%
+Average walk (m),Local search,Greedy,11,0,11,-22.033267,0.0009765625,0.005859375,Yes
+Average walk (m),Local search,K-means,11,0,11,-32.04532,0.0009765625,0.005859375,Yes
+Average walk (m),Greedy,K-means,11,0,11,-15.452113,0.0009765625,0.005859375,Yes
+People within 300 m (%),Local search,Greedy,11,3,8,0.177631,0.0078125,0.0078125,Yes
+People within 500 m (%),Local search,Greedy,11,0,11,1.59913,0.0009765625,0.005859375,Yes
+People within 800 m (%),Local search,Greedy,11,1,10,1.298433,0.001953125,0.005859375,Yes
